@@ -110,3 +110,16 @@ SELECT
 FROM emissoes
 GROUP BY LOWER (TRIM(status))
 ORDER BY emissoes DESC;
+
+-- Consulta final
+WITH limpo AS (
+    SELECT REPLACE(LOWER(TRIM(status)), 'Â', 'â') AS status_limpo
+    FROM emissoes
+)
+SELECT
+    status_limpo,
+    COUNT(*) AS emissoes,
+    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS percentual
+FROM limpo
+GROUP BY status_limpo
+ORDER BY emissoes DESC;
