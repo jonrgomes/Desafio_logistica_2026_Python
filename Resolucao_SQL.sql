@@ -102,3 +102,11 @@ ORDER BY emissoes DESC;
 SELECT COUNT(*) AS entregues_like
 FROM emissoes
 WHERE status LIKE 'Entregue';
+
+-- Desafio 7: Lipando a sujeira dos Status:
+SELECT 
+  LOWER(TRIM(status)) AS status
+  COUNT(*)            AS emissoes
+FROM emissoes
+GROUP BY LOWER (TRIM(status))
+ORDER BY emissoes DESC;
