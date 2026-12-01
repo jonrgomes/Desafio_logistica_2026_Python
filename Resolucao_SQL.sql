@@ -123,3 +123,5 @@ SELECT
 FROM limpo
 GROUP BY status_limpo
 ORDER BY emissoes DESC;
+
+-- Desafio 8: Pontualidade
